@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   RiCheckboxBlankCircleLine,
   RiCheckboxCircleFill,
@@ -8,7 +8,10 @@ import {
 } from "react-icons/ri";
 
 function App() {
-  const [tasks, setTasks] = useState([]);
+  const [tasks, setTasks] = useState(() => {
+    const saved = localStorage.getItem("tasks");
+    return saved ? JSON.parse(saved) : [];
+  });
   const [input, setInput] = useState("");
 
   const addTask = (e) => {
@@ -43,6 +46,10 @@ function App() {
   const deleteTask = (id) => {
     setTasks((prev) => prev.filter((task) => task.id !== id));
   };
+
+  useEffect(() => {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+  }, [tasks]);
 
   const EmptyState = () => {
     return (
